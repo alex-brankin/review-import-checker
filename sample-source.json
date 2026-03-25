@@ -1,0 +1,20 @@
+[
+    {
+        "rating": 5,
+        "review_text": "Great product! Works as expected.",
+        "date": "2024-01-15",
+        "reviewer_name": "Alice"
+    },
+    {
+        "rating": 4,
+        "review_text": "Good but shipping was slow.",
+        "date": "2024-01-16",
+        "reviewer_name": "Bob"
+    },
+    {
+        "rating": 5,
+        "review_text": "Absolutely love it.",
+        "date": "2024-01-18",
+        "reviewer_name": "Charlie"
+    }
+]
