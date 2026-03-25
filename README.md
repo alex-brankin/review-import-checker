@@ -49,7 +49,49 @@ npm run dev
 
 ## Deployment
 
-### Vercel (Recommended for Next.js)
+### Fly.io (Recommended - Full Playwright Support)
+
+Fly.io fully supports Docker and Playwright with no additional configuration needed.
+
+**Prerequisites:**
+- Install Fly CLI: `brew install flyctl` (macOS) or visit https://fly.io/docs/hands-on/install-flyctl/
+- Sign up at https://fly.io and add a payment method (free tier available)
+
+**Deploy:**
+
+```bash
+# Login to Fly.io
+flyctl auth login
+
+# Launch your app (first time)
+flyctl launch
+
+# Or deploy using existing fly.toml
+flyctl deploy
+
+# Open your deployed app
+flyctl open
+```
+
+**Configuration:**
+- The `fly.toml` file is already configured
+- Uses 1GB RAM (sufficient for Playwright)
+- Auto-start/stop machines to save costs
+- London region (lhr) - change in fly.toml if needed
+
+**Monitoring:**
+```bash
+# View logs
+flyctl logs
+
+# Check app status
+flyctl status
+
+# SSH into your app
+flyctl ssh console
+```
+
+### Vercel (Not Recommended for Playwright)
 
 **Note**: Playwright requires additional setup for serverless environments.
 
@@ -73,45 +115,29 @@ npm install @vercel/og
 3. For Playwright in production, consider using:
    - **Browserless.io** (managed browser service)
    - **Bright Data** (web scraping API)
-   - Or deploy to a platform with full Node.js support like Railway, Render, or Fly.io
+   - Or use Fly.io instead
 
-### Alternative: Railway / Render / Fly.io
+### Alternative: Railway / Render
 
-These platforms support full Docker containers and Playwright out of the box.
+These platforms also support full Docker containers and Playwright.
 
-**Dockerfile example**:
-```dockerfile
-FROM node:18-slim
+**Railway:**
+```bash
+# Install Railway CLI
+npm i -g @railway/cli
 
-# Install Playwright dependencies
-RUN apt-get update && apt-get install -y \
-    libnss3 \
-    libnspr4 \
-    libdbus-1-3 \
-    libatk1.0-0 \
-    libatk-bridge2.0-0 \
-    libcups2 \
-    libdrm2 \
-    libxkbcommon0 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxfixes3 \
-    libxrandr2 \
-    libgbm1 \
-    libasound2
-
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-RUN npx playwright install chromium --with-deps
-
-COPY . .
-RUN npm run build
-
-CMD ["npm", "start"]
+# Login and deploy
+railway login
+railway init
+railway up
 ```
 
-### Environment Variables
+**Render:**
+1. Connect your GitHub repo at https://render.com
+2. Select "Docker" as the environment
+3. Deploy automatically from the Dockerfile
+
+## Environment Variables
 
 No environment variables required for basic functionality. If using a managed browser service, add:
 ```
@@ -158,6 +184,12 @@ The scraper targets the specific HTML structure:
 </div>
 ```
 
+**Features:**
+- Multiple fallback selectors for reliability
+- Graceful degradation if star distribution unavailable
+- 2-second timeout per element to avoid hangs
+- Detailed logging for debugging
+
 ## Credibility Scoring
 
 - Starts at 100 points
@@ -181,6 +213,13 @@ In CSV-only mode:
 - Scraping a Trustpilot page typically takes 5-10 seconds total
 - Consider implementing caching for repeated requests
 - Rate limiting recommended for production use
+
+## Fly.io Costs
+
+- **Free tier**: ~$5/month in free credits
+- **Typical usage**: Auto-stop machines mean you only pay when scraping
+- **Estimated cost**: $1-5/month for light usage
+- **Scale**: Increase RAM/CPU in fly.toml if needed
 
 ## License
 
